@@ -400,6 +400,7 @@ fillCF <- function(species_itis = NULL,
     sql1 <- glue::glue("SELECT YEAR, NESPP4, AREA, QTR, LENGTH, NO_AT_LENGTH 
                          FROM {schema}.mv_cf_stock_data_length_o 
                          WHERE species_itis = '{species_itis}' 
+                         AND STOCK_ABBREV = '{stock}'
                          AND year BETWEEN {min(data_years)} AND {max(data_years)}")
     ROracle::dbGetQuery(conn, sql1)
   }, error = function(e) { stop("Length query failed.") })
@@ -531,13 +532,15 @@ fillCF <- function(species_itis = NULL,
     
     ###### Query landings to check for holes ######
     landings <- tryCatch({
-      sql1 <- glue::glue("SELECT SPECIES_ITIS, YEAR, NESPP4_ORIG, NESPP4, AREA, MONTH, QTR, LANDINGS_KG_ORIG, LANDINGS_KG_ADJ
+      sql1 <- glue::glue("SELECT SPECIES_ITIS, YEAR, NESPP4_ORIG, NESPP4, AREA, REGION_GROUP, MONTH, QTR, LANDINGS_KG_ORIG, LANDINGS_KG_ADJ
                          FROM {schema}.i_cf_stock_data_adj_land_o 
-                         WHERE species_itis = '{species_itis}' 
+                         WHERE species_itis = '{species_itis}'
+                         AND STOCK_ABBREV = '{stock}'
                          AND year BETWEEN {min(data_years)} AND {max(data_years)}")
       ROracle::dbGetQuery(conn, sql1) |>
         as.data.frame() |>
-        mutate(SPECIES_ITIS = as.numeric(SPECIES_ITIS))
+        mutate(SPECIES_ITIS = as.numeric(SPECIES_ITIS)) |>
+        left_join(tab_REGIONS %>% select(SPECIES_ITIS, AREA, YEAR, REGION_ID)) # Merge with tab_REGIONS to obtain region_id
       # group_by(YEAR, NESPP4, QTR) |>
       # dplyr::reframe(LANDINGS_MT_ADJ = sum(LANDINGS_KG_ADJ, na.rm = TRUE)/1000, # Summarize quarterly landings in mt
       #                SEM = case_when(QTR %in% c(1,2) ~ 1,
