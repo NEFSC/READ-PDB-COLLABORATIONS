@@ -1,22 +1,28 @@
-# Beamer-Presentation-NOAA-logo
-Rmd template for creating a Beamer Presentation with NOAA logo and colors
-Author: Liz Brooks
-Date Created: 16 October 2024
+# NOAA Beamer Presentation Template
 
-Beamer presentations are waaaay better than powerpoint.  
-This beamer code will produce a pdf with "table of contents" bullets across the top, one bullet per slide and the Section heading over each of the bullet collections.   The bullets are actually hyperlinks so that you can quickly jump from one section to another.
+An R Markdown template for building PDF slide decks styled with official NOAA colors and branding.
 
+**Author:** Liz Brooks  
+**Created:** October 16, 2024
 
-Contents:
+## Features
+- **Interactive Navigation:** Generates a top navigation bar with clickable slide bullets grouped under section headers for quick jumping between topics.
+- **Assessment Ready:** Provides a clean skeleton designed for scientific assessments (such as "TOR1", "TOR2", etc.).
+- **Data & Plot Integration:** Demonstrates how to load external data files and generated graphics directly into slides.
 
-/code/make_fake_figures.R - simple function to make fake plots that are pulled into the presentation 
+## Repository Structure
+- `presentation/Presentation_code.Rmd` — Main R Markdown template containing slide layouts and section headers.
+- `code/make_fake_figures.R` — Script for generating sample plots used in the deck.
+- `figures/` — Output directory holding sample `.png` charts.
+- `rds/` — Sample `.rds` data directory demonstrating direct R object loading.
+- `tables/` — Sample `.csv` files showing how to import tabular data into slides.
 
-/figures/*.png - some fake figures created with make_fake_figures.Rmd
+## Getting Started
+1. **Prerequisites:** Ensure you have R, RStudio (or `rmarkdown`), and a LaTeX distribution (such as TinyTeX) installed to compile Beamer PDFs.
+2. **Generate Sample Figures (Optional):** Run `code/make_fake_figures.R` if you want to recreate the placeholder plots.
+3. **Customize & Knit:** Open `presentation/Presentation_code.Rmd`, update the section headers and slide content for your project, and knit to PDF.
 
-/presentation/Presentation_code.Rmd - this is an Rmarkdown file that I update with each assessment.  This Rmd code just has simple slides explaining the different sections -- basically a skeleton that you can modify with more assessment-relevant headers like "TOR1", "TOR2", etc.
+---
 
-/rds - i forget what is in this file, but i included it to show how you can work with this type of file directly in the Rmd code.
-
-/tables - this also has a fake csv file that i included to show you how you can pull in this file type and work with it directly to make your presentation.
-
-This repository is a scientific product and is not official communication of the National Oceanic and Atmospheric Administration, or the United States Department of Commerce. All NOAA GitHub project code is provided on an ‘as is’ basis and the user assumes responsibility for its use. Any claims against the Department of Commerce or Department of Commerce bureaus stemming from the use of this GitHub project will be governed by all applicable Federal law. Any reference to specific commercial products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply their endorsement, recommendation or favoring by the Department of Commerce. The Department of Commerce seal and logo, or the seal and logo of a DOC bureau, shall not be used in any manner to imply endorsement of any commercial product or activity by DOC or the United States Government.
+## Disclaimer
+This repository is a scientific product and does not represent official communication from NOAA or the U.S. Department of Commerce. All code is provided "as is," and users assume full responsibility for its use. Mention of specific commercial products or services does not imply government endorsement, and agency seals or logos may not be used to suggest endorsement.
