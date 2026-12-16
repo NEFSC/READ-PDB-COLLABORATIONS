@@ -66,6 +66,7 @@ See README files within each folder for detailed descriptions of the files they 
 
 | Folder | Description |
 | ------ | ----------- |
+| Shiny | |
 | Assessment FAQ | Contains tools and code to help answer FAQs about stock assessments and related topics | 
 | CAMS | Catch Accounting and Monitoring System related tips and tricks |
 | Reference points and projections | Contains functions to conduct P* projections for the MAFMC stocks and advanced reference point analysis |
