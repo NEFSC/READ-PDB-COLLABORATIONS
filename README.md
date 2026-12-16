@@ -12,11 +12,6 @@ Our goal is to build a community of practice around sharing code and tools to ma
 ## Installation
 Install the latest version of the pdbCollaborations R package version of this repository:
 ```
-devtools::install_github("NEFSC/READ-PDB-COLLABORATIONS", dependencies = TRUE)
-# library(pdbCollaborations)
-```
-or
-```
 pak::pkg_install("NEFSC/READ-PDB-COLLABORATIONS")
 # library(pdbCollaborations)
 ```
@@ -64,21 +59,34 @@ The expectation is that contributions to this repository will still be works in 
 ### Folders
 See README files within each folder for detailed descriptions of the files they contain. The use of sub-folders is discouraged to simplify referencing file paths and stabilize the use of hyperlinks to code.
 
+#### Examples
+
 | Folder | Description |
 | ------ | ----------- |
 | Assessment FAQ | Contains tools and code to help answer FAQs about stock assessments and related topics | 
 | CAMS | Catch Accounting and Monitoring System related tips and tricks |
-| Reference points and projections | Contains functions to conduct P* projections for the MAFMC stocks and advanced reference point analysis |
-| Reports | Contains support functions to make management track assessment reports (e.g., those on the [stock assessment portal](https://apps-nefsc.fisheries.noaa.gov/saw/sasi.php) |
 | ROracle_keypass_example | Example code to use package keypass to securely store your Oracle connection info |
-| WHAM | Contains WHAM support functions and use examples that are not yet integrated into the WHAM R package, you may also consider [submitting well-tested functions to WHAM directly.](https://github.com/timjmiller/wham/blob/80b2b727fb62e09fb880267fcc648cbdb3a16882/.github/CONTRIBUTING.md) |
-| stockEff | Contains functions to interface with stockEff (e.g., pull information from or assist in loading new stocks/settings) |
 | Beamer Presentation w/ NOAA logo | Code to create Beamer presentation (pdf) with Table of Contents indicator in the header, with fancy 'NOAA branding'. Folder for this is now in the repo.|
 | workload_view | Code to make a simple stacked barplot showing weekly, yearly, and weekly proportion of where you spend your time by category.  includes a .csv file that you can modify with your own categories and time guesstimates.|
-| survey_evaluation | Package to evaluate survey sampling, stratum tows, stratum means, stratum contributions to aggregate index, etc.|
 | Ismooth_workflow | New functions and a workflow for Ismooth (aka PlanBsmooth) using monkfish stocks as an example |
 
-R package files that SHOULD NOT be edited directly:
+#### Directories
+| Folder | Description |
+| ------ | ----------- |
+| Data_Prep | Functions that support data exploration and preparation for stock assessment |
+| Reference points and projections | Contains functions to conduct P* projections for the MAFMC stocks and advanced reference point analysis |
+| Reports | Contains support functions to make management track assessment reports (e.g., those on the [stock assessment portal](https://apps-nefsc.fisheries.noaa.gov/saw/sasi.php) |
+| stockEff | Contains functions to interface with stockEff (e.g., pull information from or assist in loading new stocks/settings) |
+| survey_evaluation | Package to evaluate survey sampling, stratum tows, stratum means, stratum contributions to aggregate index, etc. - plan to combine with data_prep |
+
+#### Functions to rehome
+| Folder | Description |
+| ------ | ----------- |
+| WHAM | Contains WHAM support functions and use examples that are not yet integrated into the WHAM R package, you may also consider [submitting well-tested functions to WHAM directly.](https://github.com/timjmiller/wham/blob/80b2b727fb62e09fb880267fcc648cbdb3a16882/.github/CONTRIBUTING.md) |
+
+
+#### R package files that SHOULD NOT be edited directly:
+These files will not be retained following the repo reorg
 
 | Folder/File | Description |
 | ------ | ----------- |
@@ -88,5 +96,21 @@ R package files that SHOULD NOT be edited directly:
 | LICENSE | Software license specifics for the Rpackage, matches that for the repository |
 | NAMESPACE | Formatted R package documentation, auto-populated when building package, do not edit manually |
 | buildRPackage.R | Script to build R package with documentation, do not run or edit unless you have spoken to Amanda |
+
+# Resource catalog
+The following catalog contains descriptions and links (in the name) to PDB code repositories that house 1) tools developed by or very regularly used by PDB and 2) stock assessment or working group repositories that contain reference materials and code.
+
+## Tools and packages
+| Repository name | Description |
+| ---------------- | ---------- |
+| [PlanBsmooth](https://github.com/cmlegault/PlanBsmooth) | R package to apply smoothing version of Plan B to a time series of biomass index from survey(s). |
+| [READ-PDB-mriptacklebox](https://github.com/NEFSC/read-pdb-mriptacklebox) | Tools to work with MRIP data | 
+| [WHAM](https://github.com/timjmiller/wham) | Woods Hole Assessment Model (WHAM) source code |
+
+## Assessment and working group repositories
+| Species/topic | Review year | Repository name | Description |
+| ------------- | ----------- | --------------- | ------------ |
+| Atlantic cod  | 2022        | [Cod-Research-Track-Stock-Assessment](https://github.com/Northeast-Climate-Integrated-Modeling/Cod-Research-Track-Stock-Assessment) | 2022 Atlantic cod Research Track assessment repo | 
+| American plaice | 2021      | [PlaiceWG2021](https://github.com/ahart1/PlaiceWG2021) | 2021 American plaice Research Track assessment repo |
 
 This repository is a scientific product and is not official communication of the National Oceanic and Atmospheric Administration, or the United States Department of Commerce. All NOAA GitHub project code is provided on an ‘as is’ basis and the user assumes responsibility for its use. Any claims against the Department of Commerce or Department of Commerce bureaus stemming from the use of this GitHub project will be governed by all applicable Federal law. Any reference to specific commercial products, processes, or services by service mark, trademark, manufacturer, or otherwise, does not constitute or imply their endorsement, recommendation or favoring by the Department of Commerce. The Department of Commerce seal and logo, or the seal and logo of a DOC bureau, shall not be used in any manner to imply endorsement of any commercial product or activity by DOC or the United States Government.
